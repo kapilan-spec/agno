@@ -53,6 +53,19 @@ JSON object, either at the top level or under `backendResponse`. It decodes
 the base64 once and removes a WAV header when present before producing an
 Agno WAV audio artifact. Incompatible audio formats fail explicitly.
 
+## HydraDB
+
+`hydradb_tools.py` records facts as subject-predicate-object relations and
+recalls them by name or by a short walk. Set `HYDRADB_TOKEN`. `HYDRADB_URI`
+defaults to `bolt://127.0.0.1:7687` and `HYDRADB_GRAPH_ID` defaults to
+`default`. The agent's model needs its own API key.
+
+Start HydraDB with the Docker steps in the example docstring, install the
+driver with `uv pip install neo4j`, then run
+`python cookbook/91_tools/hydradb_tools.py` from the repository root.
+HydraDB is source-available under the Elastic License 2.0. This example only
+depends on the Neo4j driver.
+
 ## Folders
 
 - `finance/` - FinanceTools: one finance toolkit, swappable data providers (yfinance, financialdatasets.ai)

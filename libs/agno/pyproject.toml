@@ -170,6 +170,7 @@ gmail = ["google-api-python-client", "google-auth-httplib2", "google-auth-oauthl
 google-bigquery = ["google-cloud-bigquery"]
 google-slides = ["google-api-python-client", "google-auth-httplib2", "google-auth-oauthlib"]
 googlemaps = ["googlemaps", "google-maps-places"]
+hydradb = ["neo4j"]
 matplotlib = ["matplotlib"]
 mem0 = ["mem0ai"]
 memori = ["memori>=3.0.5"]
@@ -347,6 +348,7 @@ tools = [
   "agno[google-bigquery]",
   "agno[google-slides]",
   "agno[googlemaps]",
+  "agno[hydradb]",
   "agno[matplotlib]",
   "agno[mcp]",
   "agno[mem0]",

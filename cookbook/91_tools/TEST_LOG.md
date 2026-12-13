@@ -170,3 +170,13 @@ those require service and model credentials.
 **Result:** All three agents called `generate_image`. The script saved `tmp/nature_0.png`, `tmp/apple_0.png` and `tmp/apple_1.png` from the returned image bytes.
 
 ---
+
+### hydradb_tools.py
+
+**Status:** PASS (unit tests and live HydraDB); LLM-driven run not executed
+
+**Description:** `HydraDBTools` records subject-predicate-object facts, looks a name up, and walks up to three hops. Unit tests mock the Neo4j driver. The integration tests talk to `ghcr.io/hydra-db/hydradb:latest` (image build branch `v0.5.0`, commit `58390740c6d7`) on `bolt://127.0.0.1:7687`.
+
+**Result:** `pytest libs/agno/tests/unit/tools/test_hydradb.py libs/agno/tests/unit/tools/test_neo4j.py -q` — 36 passed. `HYDRADB_URI=bolt://127.0.0.1:7687 HYDRADB_TOKEN=local-development-token-32-bytes pytest libs/agno/tests/integration/tools/test_hydradb.py -v` — 3 passed: idempotent edges (a second write did not double the edge count; two predicates between the same pair stayed two edges), exact and prefix lookup, 2-hop `get_related` in both directions, the async path, and data still present with writes still accepted after `docker restart hydradb`. `python cookbook/91_tools/hydradb_tools.py` was not run: `OPENAI_API_KEY` is not set.
+
+---
